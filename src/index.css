@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Colours taken from the original PowerPoint. */
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-paper: #f6f4f0;
+  --color-ink: #211a36;
+  --color-muted: #4f485e;
+  --color-violet: #5630c0;
+  --color-lilac: #bda8ff;
+  --color-amber: #f5b536;
+  --color-gold: #f9d275;
+  --color-night: #18152a;
+  --color-leaf: #157b54;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #18152a;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+}
