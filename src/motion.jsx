@@ -1,11 +1,11 @@
 // Shared animation pieces used by every slide.
 import { useEffect, useState } from 'react'
-import { animate, motion, useReducedMotion } from 'motion/react'
+import { animate, motion, useReducedMotionConfig } from 'motion/react'
 
 export const EASE = [0.16, 1, 0.3, 1]
 
 // Fades in while moving up (or in from the side with x).
-export function Rise({ delay = 0, x = 0, y = 24, duration = 0.7, className, children, ...rest }) {
+export function Rise({ delay = 0, x = 0, y = 18, duration = 0.8, className, children, ...rest }) {
   return (
     <motion.div
       initial={{ opacity: 0, x, y }}
@@ -64,22 +64,8 @@ export function Words({ text, delay = 0, step = 0.05, duration = 0.8 }) {
   )
 }
 
-// Scales up from nothing with a small bounce.
-export function Pop({ delay = 0, className, children }) {
-  return (
-    <motion.div
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      transition={{ delay, type: 'spring', stiffness: 380, damping: 20 }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
 export function CountUp({ to, delay = 0, duration = 1.4 }) {
-  const still = useReducedMotion()
+  const still = useReducedMotionConfig()
   const [value, setValue] = useState(0)
   useEffect(() => {
     if (still) return
@@ -91,24 +77,5 @@ export function CountUp({ to, delay = 0, duration = 1.4 }) {
       <span className="sr-only">{to}</span>
       <span aria-hidden="true">{still ? to : value}</span>
     </>
-  )
-}
-
-// The small label and title at the top of a standard slide.
-export function Heading({ section, title, subtitle, dark = false }) {
-  return (
-    <header className="absolute inset-x-14 top-10">
-      <Rise y={0} x={-16} className={`text-[14.7px] font-bold ${dark ? 'text-lilac' : 'text-violet'}`}>
-        {section}
-      </Rise>
-      <h1 className={`mt-3 text-[45px] leading-[1.15] font-bold ${dark ? 'text-white' : 'text-ink'}`}>
-        <Words text={title} delay={0.1} />
-      </h1>
-      {subtitle && (
-        <Rise delay={0.35} className="mt-3 text-[25px] text-muted">
-          {subtitle}
-        </Rise>
-      )}
-    </header>
   )
 }

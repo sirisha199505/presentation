@@ -1,17 +1,43 @@
 @import 'tailwindcss';
 
-/* Colours taken from the original PowerPoint. */
+/* Inter is bundled, so the presentation looks the same offline. */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  src: url('./fonts/inter.woff2') format('woff2');
+}
+
 @theme {
-  --font-sans: Arial, Helvetica, sans-serif;
-  --color-paper: #f6f4f0;
-  --color-ink: #211a36;
-  --color-muted: #4f485e;
-  --color-violet: #5630c0;
-  --color-lilac: #bda8ff;
-  --color-amber: #f5b536;
-  --color-gold: #f9d275;
-  --color-night: #18152a;
-  --color-leaf: #157b54;
+  --font-sans: 'Inter', Arial, sans-serif;
+  /* Midnight Aurora */
+  --color-night: #080e1c;
+  --color-deep: #111827;
+  --color-cyan: #67e8f9;
+  --color-lavender: #a78bfa;
+  --color-pearl: #f8fafc;
+  --color-slate: #94a3b8;
+  --color-line: rgb(248 250 252 / 0.14);
+  --color-note: #1a1b38;
+}
+
+/* The Sunrise theme: the same names, repainted for its day and night slides. */
+[data-look='day'] {
+  --color-night: #ffffff;
+  --color-deep: #ffffff;
+  --color-cyan: #5630ab;
+  --color-lavender: #5a32b0;
+  --color-pearl: #101828;
+  --color-slate: #475069;
+  --color-line: rgb(16 24 40 / 0.16);
+  --color-note: #f6f1ff;
+}
+[data-look='night'] {
+  --color-night: #101828;
+  --color-deep: #1d2739;
+  --color-cyan: #f0c36a;
+  --color-lavender: #f0c36a;
+  --color-slate: #c3cad6;
+  --color-note: #2a2347;
 }
 
 html,
@@ -23,10 +49,81 @@ body,
 body {
   margin: 0;
   overflow: hidden;
-  background: #18152a;
+  background: var(--color-night);
+}
+
+/* Set by Controls.jsx when the mouse has been still for a moment. */
+[data-idle] {
+  cursor: none;
+}
+
+/* People walk, the aurora drifts and stars twinkle, unless motion is turned off (see App.jsx). */
+[data-motion='on'] {
+  .leg {
+    transform-origin: 12px 23px;
+    animation: step 0.32s ease-in-out 8 alternate;
+  }
+  .leg-back {
+    animation-direction: alternate-reverse;
+  }
+  .cloud {
+    animation: drift-cloud 26s ease-in-out infinite alternate;
+  }
+  .cloud-slow {
+    animation-duration: 38s;
+    animation-direction: alternate-reverse;
+  }
+  .aurora {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .aurora-slow {
+    animation-duration: 36s;
+    animation-direction: alternate-reverse;
+  }
+  /* translate, so it adds to the entrance animation's transform. */
+  .float {
+    animation: float 5s ease-in-out 1.6s infinite alternate;
+  }
+  .flag {
+    transform-origin: 21px -9px;
+    animation: wave 0.9s ease-in-out infinite alternate;
+  }
+  .star {
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  from { translate: 0 0; }
+  to { translate: 0 -9px; }
+}
+
+@keyframes wave {
+  from { transform: skewY(-7deg) scaleX(1); }
+  to { transform: skewY(8deg) scaleX(0.88); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.15; }
+  to { opacity: 0.75; }
+}
+
+@keyframes step {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes drift-cloud {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(70px); }
+}
+
+@keyframes drift {
+  from { transform: translate(-80px, 14px) scale(1); }
+  to { transform: translate(80px, -14px) scale(1.08); }
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-amber);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
 }
